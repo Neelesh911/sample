@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .road {
+        width: 600px;
+        height: 120px;
+        background-color: lightgray;
+        border: 3px solid black;
+        position: relative;
+        overflow: hidden;
+
+    }
+    .car {
+        width: 100px;
+        height: 50px;
+        background-color: red;
+        position: absolute;
+        top: 35px;
+        left: 0;
+        animation-name: drive;
+        animation-duration: 5s;
+        animation-timing-function: ease-in-out;
+        animation-delay: 1s;
+        animation-iteration-count: infinite;
+        animation-fill-mode: both;
+    }
+    .road:hover .car {
+        animation-play-state: paused;
+    }
+    @keyframes drive {
+        from { left: 0; }
+        to {left: calc(100% - 100px); }
+    }
+</style>
+<body>
+    <div class="road">
+        <div class="car"></div>
+        </div>
+</body>
+</html>
